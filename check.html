@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Better Dash check</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline' https://challenges.cloudflare.com;frame-src https://challenges.cloudflare.com;connect-src https://challenges.cloudflare.com;base-uri 'none';form-action 'none'">
+<style>html,body{margin:0;height:100%;background:transparent}body{display:grid;place-items:center;font:17px/1.45 system-ui,sans-serif}body.show{background:#000a}
+#c{opacity:0;background:#141B20;color:#F1EEE6;border-radius:22px;padding:22px;width:min(88vw,344px);box-sizing:border-box;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}.show #c{opacity:1}h1{font-size:21px;margin:0}p{margin:0;color:#9AA7AD}
+button{font:inherit;min-height:48px;width:100%;border:0;border-radius:15px;background:#222C33;color:#F1EEE6}#w{min-height:65px}@media(prefers-color-scheme:light){#c{background:#fff;color:#11181C}p{color:#53626A}button{background:#E3E8EB;color:#11181C}}</style></head>
+<body><div id="c"><h1>One quick check</h1><p>This keeps robots from using up the sign-in emails.</p><div id="w"></div><button type="button">Cancel</button></div><script>
+/* The public site key from Cloudflare Turnstile. Empty means the check is off and sign-in goes on without it. The secret key never belongs here. */
+const KEY='';
+const say=(k,t)=>window.Check?Check.say(k,t||''):parent!==window&&parent.postMessage({check:k,token:t||''},'*');
+document.querySelector('button').onclick=()=>say('cancel');
+if(!KEY)say('off');else{
+ window.ready=()=>{try{turnstile.render('#w',{sitekey:KEY,appearance:'interaction-only',theme:'auto',callback:t=>say('token',t),'error-callback':()=>{say('fail');return true},'unsupported-callback':()=>say('fail'),'before-interactive-callback':()=>{document.body.className='show';say('show')}})}catch(e){say('fail')}};
+ const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=ready';s.onerror=()=>say('fail');document.head.append(s)}
+</script></body></html>
