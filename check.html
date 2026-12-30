@@ -5,7 +5,7 @@
 button{font:inherit;min-height:48px;width:100%;border:0;border-radius:15px;background:#222C33;color:#F1EEE6}#w{min-height:65px}@media(prefers-color-scheme:light){#c{background:#fff;color:#11181C}p{color:#53626A}button{background:#E3E8EB;color:#11181C}}</style></head>
 <body><div id="c"><h1>One quick check</h1><p>This keeps robots from using up the sign-in emails.</p><div id="w"></div><button type="button">Cancel</button></div><script>
 /* The public site key from Cloudflare Turnstile. Empty means the check is off and sign-in goes on without it. The secret key never belongs here. */
-const KEY='';
+const KEY='0x4AAAAAAHJWRVl0omNrbnPL';
 const say=(k,t)=>window.Check?Check.say(k,t||''):parent!==window&&parent.postMessage({check:k,token:t||''},'*');
 document.querySelector('button').onclick=()=>say('cancel');
 if(!KEY)say('off');else{
